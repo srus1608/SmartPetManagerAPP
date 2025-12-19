@@ -1,0 +1,25 @@
+package com.clinic.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import com.clinic.model.Pet;
+import com.clinic.repository.PetRepository;
+
+@Service
+public class PetService {
+
+    private final PetRepository repository;
+
+    public PetService(PetRepository repository) {
+        this.repository = repository;
+    }
+
+    public Pet savePet(Pet pet) {
+        return repository.save(pet);
+    }
+
+    public List<Pet> getAllPets() {
+        return repository.findAll();
+    }
+}

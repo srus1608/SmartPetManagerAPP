@@ -1,0 +1,27 @@
+package com.clinic.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+@Entity
+@Table(name = "owners")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Owner {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonProperty("id")
+    private Long id;
+
+    @JsonProperty("name")
+    private String name;
+
+    @JsonProperty("phone")
+    private String phone;
+
+    @JsonProperty("address")
+    private String address;
+}

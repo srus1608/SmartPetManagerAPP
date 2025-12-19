@@ -1,0 +1,37 @@
+package com.clinic.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.clinic.model.Pet;
+import com.clinic.service.PetService;
+
+@RestController
+@RequestMapping("/api/pets")
+@CrossOrigin("*")
+public class PetController {
+
+    private final PetService service;
+
+    public PetController(PetService service) {
+        this.service = service;
+    }
+
+    // POST → Save Pet
+    @PostMapping
+    public ResponseEntity<Pet> savePet(@RequestBody Pet pet) {
+        Pet savedPet = service.savePet(pet);
+        if(savedPet == null) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(savedPet);
+    }
+
+    // GET → Fetch All Pets
+    @GetMapping
+    public ResponseEntity<List<Pet>> getAllPets() {
+        return ResponseEntity.ok(service.getAllPets());
+    }
+}

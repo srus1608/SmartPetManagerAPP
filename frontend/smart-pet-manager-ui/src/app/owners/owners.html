@@ -1,0 +1,44 @@
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h4>Owners</h4>
+  </div>
+  <div class="card-body">
+    <!-- Add Owner Form -->
+    <form (ngSubmit)="addOwner()" class="mb-3 row g-2">
+      <div class="col-md-3">
+        <input [(ngModel)]="newOwner.name" name="name" placeholder="Name" required class="form-control">
+      </div>
+      <div class="col-md-3">
+        <input [(ngModel)]="newOwner.phone" name="phone" placeholder="Phone" required class="form-control">
+      </div>
+      <div class="col-md-4">
+        <input [(ngModel)]="newOwner.address" name="address" placeholder="Address" required class="form-control">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-success w-100">Add Owner</button>
+      </div>
+    </form>
+
+    <!-- Owners Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of owners">
+            <td>{{ o.id }}</td>
+            <td>{{ o.name }}</td>
+            <td>{{ o.phone }}</td>
+            <td>{{ o.address }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="card">
+  <div class="card-header bg-success text-white">
+    <h4>Pets</h4>
+  </div>
+  <div class="card-body">
+    <!-- Add Pet Form -->
+    <form (ngSubmit)="addPet()" class="mb-3 row g-2">
+      <div class="col-md-3">
+        <input [(ngModel)]="newPet.petName" name="petName" placeholder="Pet Name" required class="form-control">
+      </div>
+      <div class="col-md-2">
+        <input [(ngModel)]="newPet.type" name="type" placeholder="Type" required class="form-control">
+      </div>
+      <div class="col-md-2">
+        <input [(ngModel)]="newPet.age" type="number" name="age" placeholder="Age" required class="form-control">
+      </div>
+      <div class="col-md-3">
+        <select [(ngModel)]="newPet.owner.id" name="ownerId" required class="form-select">
+          <option value="">Select Owner</option>
+          <option *ngFor="let o of owners" [value]="o.id">{{ o.name }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Add Pet</button>
+      </div>
+    </form>
+
+    <!-- Pets Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Age</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of pets">
+            <td>{{ p.id }}</td>
+            <td>{{ p.petName }}</td>
+            <td>{{ p.type }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.owner?.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

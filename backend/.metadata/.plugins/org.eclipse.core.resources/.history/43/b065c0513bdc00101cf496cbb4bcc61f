@@ -1,0 +1,27 @@
+package com.clinic.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Entity
+@Table(name = "owners")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Owner {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String phone;
+    private String address;
+
+    // Optional: if you want bidirectional mapping
+    // @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
+    // @JsonIgnoreProperties("owner")
+    // private List<Pet> pets;
+}

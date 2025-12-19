@@ -1,0 +1,29 @@
+package com.clinic.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Entity
+@Table(name = "pets")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Pet {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String petName;
+    private String type;
+    private int age;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private Owner owner;
+
+    // **Remove the manual getOwner/setOwner methods**
+    // Lombok @Data will generate correct getters and setters
+}
